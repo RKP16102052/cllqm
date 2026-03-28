@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../services/api_service.dart';
 
 class MessageBubble extends StatelessWidget {
   final Map<String, dynamic> message;
@@ -6,7 +8,8 @@ class MessageBubble extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bool isMe = message['user_id'] == 1; // заменить на сравнение с текущим user_id
+    final currentUserId = Provider.of<ApiService>(context).userId;
+    final bool isMe = message['user_id'] == currentUserId;
     final String type = message['type'];
     Widget content;
     if (type == 'text') {

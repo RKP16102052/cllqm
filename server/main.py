@@ -137,6 +137,15 @@ async def get_chat_history(chat_id: int, limit: int = 50, credentials: HTTPAutho
 @app.websocket("/ws/{user_id}")
 async def websocket_endpoint(websocket: WebSocket, user_id: int):
     await websocket.accept()
+    # Получаем токен из query-параметров
+    token = websocket.query_params.get("token")
+    if not token:
+        await websocket.close(code=1008, reason="Missing token")
+        return
+    payload = decode_token(token)
+    if not payload or int(payload.get("sub")) != user_id:
+        await websocket.close(code=1008, reason="Invalid token")
+        return
     # Проверяем, что user_id авторизован (в реальном приложении передаётся токен)
     active_connections[user_id] = websocket
     try:

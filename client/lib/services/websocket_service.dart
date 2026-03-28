@@ -11,8 +11,9 @@ class WebSocketService extends ChangeNotifier {
 
   void connect(int userId, String token) {
     _userId = userId;
-    // В реальном приложении токен можно передать как параметр, например через URL
-    _channel = WebSocketChannel.connect(Uri.parse('ws://localhost:8000/ws/$userId'));
+    // Передаём токен как параметр URL
+    final uri = Uri.parse('ws://130.12.45.26:8000/ws/$userId?token=$token');
+    _channel = WebSocketChannel.connect(uri);
     _channel!.stream.listen((data) {
       final message = jsonDecode(data);
       _messages.add(message);

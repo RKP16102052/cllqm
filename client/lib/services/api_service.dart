@@ -3,12 +3,13 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 class ApiService extends ChangeNotifier {
-  static const String baseUrl = 'http://localhost:8000'; // заменить на реальный IP
+  static const String baseUrl = 'http://130.12.45.26:8000'; // заменить на реальный IP
 
   String? _token;
   int? _userId;
 
   String? get token => _token;
+
   int? get userId => _userId;
 
   Future<bool> login(String username, String password) async {
@@ -72,5 +73,21 @@ class ApiService extends ChangeNotifier {
       return json['url'];
     }
     return null;
+  }
+
+  Future<bool> createChat(String type, String? name, List<int> members) async {
+    final response = await http.post(
+      Uri.parse('$baseUrl/chats'),
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer $_token',
+      },
+      body: jsonEncode({
+        'type': type,
+        'name': name,
+        'members': members,
+      }),
+    );
+    return response.statusCode == 200;
   }
 }
