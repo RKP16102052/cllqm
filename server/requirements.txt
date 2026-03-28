@@ -1,0 +1,7 @@
+fastapi[all]
+websockets
+python-multipart
+python-jose[cryptography]
+passlib[bcrypt]
+sqlite3
+aiofiles
